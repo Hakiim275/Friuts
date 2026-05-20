@@ -1,12 +1,14 @@
-const mongoose = require('mongoose');
+
+const mongoose = require("mongoose");
+const dns = require("node:dns/promises");
+dns.setServers(['1.1.1.1']);
 
 const connectDB = async () => {
     try {
-        // Replace with your MongoDB connection string
-        await mongoose.connect('mongodb://localhost:27017/fruitDB');
-        console.log("Database Connected...");
+         await mongoose.connect(process.env.MONGO_URI);
+        console.log("Connected to MongoDB successfully!");
     } catch (err) {
-        console.error("Database connection failed:", err.message);
+        console.error(err.message);
         process.exit(1);
     }
 };
